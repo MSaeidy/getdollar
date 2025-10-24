@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 from bs4 import BeautifulSoup as BS
-from datetime import datetime
+from datetime import datetime, timedelta
 import pandas as pd
 
 
@@ -44,16 +44,18 @@ items = {
 
 # نام‌های فارسی و ایموجی برای زیبایی
 name_map = {
-    "dollar": "💲         دلار",
-    "bourse": "📈         بورس",
-    "sekee": "🪙          سکه تمام",
-    "geram18": "🥇        طلای ۱۸ عیار",
-    "tether": "〽️         تتر",
-    "oil brent": "🛢        نفت برنت",
-    "ons": "⚖️          اونس طلا"
+    "dollar": "💲              دلار",
+    "bourse": "📈              بورس",
+    "sekee": "🪙               سکه تمام",
+    "geram18": "🥇             طلای ۱۸ عیار",
+    "tether": "〽️              تتر",
+    "oil brent": "🛢            نفت برنت",
+    "ons": "⚖️                 اونس طلا"
 }
 
 data = []
+now = datetime.now()
+new_time = now + timedelta(hours=3,minutes=30)
 
 for name , element_id in items.items():
     el = soup.find("li",{"id":element_id})
@@ -63,7 +65,7 @@ for name , element_id in items.items():
     try:
         price = el.find("span", {"class": "info-price"}).text.strip() #.replace(",", "")
         change = el.find("span", {"class": "info-change"}).text.strip() #.replace(",", "")
-        update_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        update_time = new_time.strftime("%Y-%m-%d %H:%M:%S")
         # st.write(change)
         data.append({
             "name": name_map.get(name, name),
@@ -102,7 +104,7 @@ if data:
 
      # زمان آخرین بروزرسانی
     st.markdown(
-        f"<p style='text-align:center;color:#444;'>🕒 آخرین بروزرسانی: {datetime.now().strftime('%H:%M:%S')}</p>",
+        f"<p style='text-align:center;color:#444;'>🕒 آخرین بروزرسانی: {new_time.strftime('%H:%M:%S')}</p>",
         unsafe_allow_html=True
     )
 
