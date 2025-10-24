@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 from bs4 import BeautifulSoup as BS
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta,timezone
 import pandas as pd
 
 
@@ -54,7 +54,7 @@ name_map = {
 }
 
 data = []
-now = datetime.now()
+now = datetime.now(timezone.utc)
 new_time = now + timedelta(hours=3,minutes=30)
 
 for name , element_id in items.items():
