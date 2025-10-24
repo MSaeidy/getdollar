@@ -44,13 +44,13 @@ items = {
 
 # نام‌های فارسی و ایموجی برای زیبایی
 name_map = {
-    "dollar": "💵 دلار",
-    "bourse": "📈 بورس",
-    "sekee": "🪙 سکه تمام",
-    "geram18": "🥇 طلای ۱۸ عیار",
-    "tether": "🔗 تتر",
-    "oil brent": "🛢 نفت برنت",
-    "ons": "⚖️ اونس طلا"
+    "dollar": "💲         دلار",
+    "bourse": "📈         بورس",
+    "sekee": "🪙          سکه تمام",
+    "geram18": "🥇        طلای ۱۸ عیار",
+    "tether": "〽️         تتر",
+    "oil brent": "🛢        نفت برنت",
+    "ons": "⚖️          اونس طلا"
 }
 
 data = []
@@ -61,10 +61,10 @@ for name , element_id in items.items():
         continue
 
     try:
-        price = el.find("span", {"class": "info-price"}).text.strip().replace(",", "")
-        change = el.find("span", {"class": "info-change"}).text.strip().replace(",", "")
+        price = el.find("span", {"class": "info-price"}).text.strip() #.replace(",", "")
+        change = el.find("span", {"class": "info-change"}).text.strip() #.replace(",", "")
         update_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        
+        # st.write(change)
         data.append({
             "name": name_map.get(name, name),
             "price": price,
@@ -86,7 +86,7 @@ if data:
     def color_change(val):
         if '-' in str(val):
             return 'color: red; font-weight:bold;'
-        elif val.strip() == '0':
+        elif val.strip() == '(0%) 0':
             return 'color: gray;'
         else:
             return 'color: green; font-weight:bold;'
